@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>命式チェッカー</title>
+<meta name="claude:search" content="生年月日を入れると、算命学の人体星図（中心星など5つの星）、四柱推命の日干、天中殺、九星気学の本命星、太陽星座・月星座・金星星座がまとめて出る無料の命式チェッカー。紺色の夜空に金色の十字形の星図が描かれる、占い用の計算ツール。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#151a38;--bg2:#1f2550;--ink:#f4eedd;--sub:#c8c2b0;--gold:#c9a54c;--line:rgba(201,165,76,.45)}
+:root[data-theme=light]{color-scheme:light;--bg:#f6f1e3;--bg2:#ece3cc;--ink:#1d2242;--sub:#4a4e6a;--gold:#9a7424;--line:rgba(154,116,36,.5)}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){color-scheme:light;--bg:#f6f1e3;--bg2:#ece3cc;--ink:#1d2242;--sub:#4a4e6a;--gold:#9a7424;--line:rgba(154,116,36,.5)}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;overflow-x:clip}
+h1,h2,.star b{font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;font-weight:700;line-height:1.15}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+a{color:var(--gold)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:radial-gradient(120% 90% at 80% 10%,var(--bg2),var(--bg) 70%)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(32px,5vw,48px);margin:0 0 10px;color:var(--ink)}
+.lead{color:var(--sub);margin:0 0 22px;max-width:34em}
+form{display:grid;gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+label.f{display:grid;gap:4px;font-size:14px;color:var(--sub);flex:1 1 90px}
+select{font:inherit;font-size:16px;height:48px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+select:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button{font:inherit;font-weight:700;height:48px;padding:0 20px;border-radius:10px;border:0;background:var(--gold);color:#151a38;cursor:pointer}
+button.ghost{background:transparent;color:var(--gold);border:1px solid var(--line)}
+.note{font-size:13px;color:var(--sub);margin:4px 0 0}
+.chart{position:relative}
+.cross{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,auto);gap:10px}
+.cell{border:1px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center;background:color-mix(in srgb,var(--bg2) 70%,transparent)}
+.cell small{display:block;font-size:13px;color:var(--sub)}
+.cell b{display:block;font-family:"Shippori Mincho",serif;font-size:clamp(22px,3.4vw,32px);color:var(--ink);margin:4px 0 2px}
+.cell span{display:block;font-size:13px;color:var(--sub)}
+.cell.c{border:2px solid var(--gold);background:color-mix(in srgb,var(--gold) 18%,var(--bg2))}
+.cell.c b{color:var(--gold);font-size:clamp(26px,4.2vw,40px)}
+.blank{visibility:hidden}
+.pillars{display:flex;justify-content:center;gap:18px;margin-top:14px;font-size:14px;color:var(--sub);flex-wrap:wrap}
+.pillars b{font-family:"Shippori Mincho",serif;font-size:20px;color:var(--ink);margin-left:4px}
+</style>
+<section class="band top">
+ <div class="wrap grid">
+  <div>
+   <h1>命式チェッカー</h1>
+   <p class="lead">生年月日を入れるだけで、算命学の人体星図、四柱推命の日干、天中殺、九星気学の本命星、太陽星座・月星座・金星星座がわかります。「占い師の処方箋」や算命学の記事の早見表は、ここで出た星で読んでください。</p>
+   <form id="f">
+    <div class="row">
+     <label class="f">年<select id="y"></select></label>
+     <label class="f">月<select id="m"></select></label>
+     <label class="f">日<select id="d"></select></label>
+    </div>
+    <div class="row"><button type="submit">命式を出す</button><button type="button" class="ghost" id="copy">結果をコピー</button></div>
+    <p class="note" id="msg">最初は例として1990年5月15日の命式を表示しています。</p>
+   </form>
+  </div>
+  <div class="chart">
+   <div class="cross" id="cross">
+    <div class="blank"></div><div class="cell" id="c-頭"></div><div class="blank"></div>
+    <div class="cell" id="c-右手"></div><div class="cell c" id="c-胸"></div><div class="cell" id="c-左手"></div>
+    <div class="blank"></div><div class="cell" id="c-腹"></div><div class="blank"></div>
+   </div>
+   <div class="pillars" id="pil"></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.card{border-top:2px solid var(--gold);padding:14px 2px 4px}
+.card h2{font-size:15px;font-family:inherit;color:var(--sub);margin:0 0 6px;font-weight:700}
+.card .v{font-family:"Shippori Mincho",serif;font-size:28px;line-height:1.2;margin:0 0 6px}
+.card p{margin:0;font-size:15px;color:var(--sub)}
+h2.sec{font-size:clamp(24px,3vw,32px);margin:0 0 16px}
+</style>
+<section class="band">
+ <div class="wrap">
+  <h2 class="sec">あなたの星</h2>
+  <div class="cards" id="cards"></div>
+ </div>
+</section>
+
+<style>
+.alt{background:var(--bg2)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:22px}
+.how h3{font-size:17px;margin:0 0 6px}
+.how p{margin:0;color:var(--sub);font-size:15px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;text-decoration:none}
+.fine{font-size:13px;color:var(--sub);margin-top:22px;max-width:60em}
+</style>
+<section class="band alt">
+ <div class="wrap">
+  <h2 class="sec">人体星図の読み方</h2>
+  <div class="how">
+   <div><h3>胸（中心星）</h3><p>あなたの本質。恋愛や人との関わりでいちばん素直に出る星です。記事の早見表は、まずこの星で読みます。</p></div>
+   <div><h3>頭（北）・腹（南）</h3><p>頭は親や目上の人との関わり方、腹は子どもや年下との関わり方を表します。</p></div>
+   <div><h3>左手（東）・右手（西）</h3><p>左手は友人やきょうだい、社会での顔。右手は配偶者や家庭での顔を表します。</p></div>
+  </div>
+  <div class="links">
+   <a href="https://note.com/kosi_uranaishi">noteの記事一覧</a>
+   <a href="https://note.com/kosi_uranaishi/n/nd4c6366ade2e">5つの占術で読む鑑定レポート</a>
+   <a href="https://coconala.com/users/6427390">ココナラで個別鑑定</a>
+  </div>
+  <p class="fine">計算は日本時間の正午に生まれたものとして行います。月の切り替わり（節入り）は太陽の位置から分単位で求め、蔵干は節入りからの日数で選んでいます。節入りの日に生まれた人や、月・金星などが星座を移る日に生まれた人は、生まれた時刻によって星が変わることがあるので、その旨を表示します。くわしく読むときは、出生時刻を含めた鑑定をおすすめします。</p>
+ </div>
+</section>
+<script>
+{
+// 命式チェッカーの計算（鑑定レポートと同じ式：VSOP87の太陽黄経・ΔT・章動、節入りは正確な時刻、出生時刻は正午）
+const KAN='甲乙丙丁戊己庚辛壬癸'.split('');
+const SHI='子丑寅卯辰巳午未申酉戌亥'.split('');
+const mod=(a,n)=>((a%n)+n)%n;
+const rad=d=>d*Math.PI/180;
+function jdFromUTC(ms){return ms/86400000+2440587.5}
+function msFromJD(jd){return (jd-2440587.5)*86400000}
+const DT=[[1900,-2.8],[1910,10.4],[1920,21.2],[1930,24.0],[1940,24.3],[1950,29.1],[1960,33.2],[1970,40.2],[1980,50.5],[1990,56.9],[2000,63.8],[2010,66.1],[2020,69.4],[2030,71],[2050,75]];
+function deltaT(y){
+  if(y<DT[0][0]||y>DT[DT.length-1][0]){const u=(y-1820)/100;return 32.2*u*u-20}
+  for(let i=1;i<DT.length;i++)if(y<=DT[i][0]){const [a,b]=DT[i-1],[c,d]=DT[i];return b+(d-b)*(y-a)/(c-a)}
+}
+const VL=[
+[[175347046,0,0],[3341656,4.6692568,6283.07585],[34894,4.6261,12566.1517],[3497,2.7441,5753.3849],[3418,2.8289,3.5231],[3136,3.6277,77713.7715],[2676,4.4181,7860.4194],[2343,6.1352,3930.2097],[1324,0.7425,11506.7698],[1273,2.0371,529.691],[1199,1.1096,1577.3435],[990,5.233,5884.927],[902,2.045,26.298],[857,3.508,398.149],[780,1.179,5223.694],[753,2.533,5507.553],[505,4.583,18849.228],[492,4.205,775.523],[357,2.92,0.067],[317,5.849,11790.629],[284,1.899,796.298],[271,0.315,10977.079],[243,0.345,5486.778],[206,4.806,2544.314],[205,1.869,5573.143],[202,2.458,6069.777],[156,0.833,213.299],[132,3.411,2942.463],[126,1.083,20.775],[115,0.645,0.98],[103,0.636,4694.003],[102,0.976,15720.839],[102,4.267,7.114],[99,6.21,2146.17],[98,0.68,155.42],[86,5.98,161000.69],[85,1.3,6275.96],[85,3.67,71430.7],[80,1.81,17260.15],[79,3.04,12036.46],[75,1.76,5088.63],[74,3.5,3154.69],[74,4.68,801.82],[70,0.83,9437.76],[62,3.98,8827.39],[61,1.82,7084.9],[57,2.78,6286.6],[56,4.39,14143.5],[56,3.47,6279.55],[52,0.19,12139.55],[52,1.33,1748.02],[51,0.28,5856.48],[49,0.49,1194.45],[41,5.37,8429.24],[41,2.4,19651.05],[39,6.17,10447.39],[37,6.04,10213.29],[37,2.57,1059.38],[36,1.71,2352.87],[36,1.78,6812.77],[33,0.59,17789.85],[30,0.44,83996.85],[30,2.74,1349.87],[25,3.16,4690.48]],
+[[628331966747,0,0],[206059,2.678235,6283.07585],[4303,2.6351,12566.1517],[425,1.59,3.523],[119,5.796,26.298],[109,2.966,1577.344],[93,2.59,18849.23],[72,1.14,529.69],[68,1.87,398.15],[67,4.41,5507.55],[59,2.89,5223.69],[56,2.17,155.42],[45,0.4,796.3],[36,0.47,775.52],[29,2.65,7.11],[21,5.34,0.98],[19,1.85,5486.78],[19,4.97,213.3],[17,2.99,6275.96],[16,0.03,2544.31],[16,1.43,2146.17],[15,1.21,10977.08],[12,2.83,1748.02],[12,3.26,5088.63],[12,5.27,1194.45],[12,2.08,4694],[11,0.77,553.57],[10,1.3,6286.6],[10,4.24,1349.87],[9,2.7,242.73],[9,5.64,951.72],[8,5.3,2352.87],[6,2.65,9437.76],[6,4.67,4690.48]],
+[[52919,0,0],[8720,1.0721,6283.0758],[309,0.867,12566.152],[27,0.05,3.52],[16,5.19,26.3],[16,3.68,155.42],[10,0.76,18849.23],[9,2.06,77713.77],[7,0.83,775.52],[5,4.66,1577.34],[4,1.03,7.11],[4,3.44,5573.14],[3,5.14,796.3],[3,6.05,5507.55],[3,1.19,242.73],[3,6.12,529.69],[3,0.31,398.15],[3,2.28,553.57],[2,4.38,5223.69],[2,3.75,0.98]],
+[[289,5.844,6283.076],[35,0,0],[17,5.49,12566.15],[3,5.2,155.42],[1,4.72,3.52],[1,5.3,18849.23],[1,5.97,242.73]],
+[[114,3.142,0],[8,4.13,6283.08],[1,3.84,12566.15]],
+[[1,3.14,0]]];
+function sun(jdUT){
+  const y=2000+(jdUT-2451545)/365.25;
+  const jde=jdUT+deltaT(y)/86400;
+  const T=(jde-2451545)/36525, tau=T/10;
+  let L=0;VL.forEach((ser,n)=>{let s=0;for(const [A,B,C] of ser)s+=A*Math.cos(B+C*tau);L+=s*tau**n});
+  L=L/1e8*180/Math.PI;
+  const M=357.52911+35999.05029*T;
+  const R=1.000140-0.016708*Math.cos(rad(M))-0.000139*Math.cos(rad(2*M));
+  const om=125.04452-1934.136261*T, Ls=280.4665+36000.7698*T, Lm=218.3165+481267.8813*T;
+  const dpsi=(-17.2*Math.sin(rad(om))-1.32*Math.sin(rad(2*Ls))-0.23*Math.sin(rad(2*Lm))+0.21*Math.sin(rad(2*om)))/3600;
+  return mod(L+180-0.09033/3600+dpsi-20.4898/3600/R,360);
+}
+function findTerm(jd0,target,dir){
+  let d=mod(target-sun(jd0),360);
+  let jd=dir>0?jd0+d/360*365.2422:jd0-(360-d)/360*365.2422;
+  if(dir<0&&d===0)jd=jd0;
+  for(let i=0;i<8;i++){const diff=mod(target-sun(jd)+180,360)-180;jd+=diff/360*365.2422;}
+  return jd;
+}
+const MOON_T=[[0,0,1,0,6288774],[2,0,-1,0,1274027],[2,0,0,0,658314],[0,0,2,0,213618],[0,1,0,0,-185116],[0,0,0,2,-114332],[2,0,-2,0,58793],[2,-1,-1,0,57066],[2,0,1,0,53322],[2,-1,0,0,45758],[0,1,-1,0,-40923],[1,0,0,0,-34720],[0,1,1,0,-30383],[2,0,0,-2,15327],[0,0,1,2,-12528],[0,0,1,-2,10980],[4,0,-1,0,10675],[0,0,3,0,10034],[4,0,-2,0,8548],[2,1,-1,0,-7888],[2,1,0,0,-6766],[1,0,-1,0,-5163],[1,1,0,0,4987],[2,-1,1,0,4036],[2,0,2,0,3994],[4,0,0,0,3861],[2,0,-3,0,3665],[0,1,-2,0,-2689],[2,0,-1,2,-2602],[2,-1,-2,0,2390],[1,0,1,0,-2348],[2,-2,0,0,2236],[0,1,2,0,-2120],[0,2,0,0,-2069],[2,-2,-1,0,2048],[2,0,1,-2,-1773],[2,0,0,2,-1595],[4,-1,-1,0,1215],[0,0,2,2,-1110],[3,0,-1,0,-892],[2,1,1,0,-810],[4,-1,-2,0,759],[0,2,-1,0,-713],[2,2,-1,0,-700],[2,1,-2,0,691],[2,-1,0,-2,596],[4,0,1,0,549],[0,0,4,0,537],[4,-1,0,0,520],[1,0,-2,0,-487]];
+function moon(jdUT){
+  const y=2000+(jdUT-2451545)/365.25,jde=jdUT+deltaT(y)/86400,T=(jde-2451545)/36525;
+  const Lp=218.3164477+481267.88123421*T-0.0015786*T*T,D=297.8501921+445267.1114034*T-0.0018819*T*T,M=357.5291092+35999.0502909*T-0.0001536*T*T,Mp=134.9633964+477198.8675055*T+0.0087414*T*T,F=93.2720950+483202.0175233*T-0.0036539*T*T,E=1-0.002516*T-0.0000074*T*T;
+  let l=0;for(const [d,m,mp,f,c] of MOON_T){const e=Math.abs(m)===1?E:Math.abs(m)===2?E*E:1;l+=c*e*Math.sin(rad(d*D+m*M+mp*Mp+f*F))}
+  const A1=119.75+131.849*T,A2=53.09+479264.290*T;l+=3958*Math.sin(rad(A1))+1962*Math.sin(rad(Lp-F))+318*Math.sin(rad(A2));
+  const om=125.04452-1934.136261*T,Ls=280.4665+36000.7698*T,Lm=218.3165+481267.8813*T;
+  const dpsi=(-17.2*Math.sin(rad(om))-1.32*Math.sin(rad(2*Ls))-0.23*Math.sin(rad(2*Lm))+0.21*Math.sin(rad(2*om)))/3600;
+  return mod(Lp+l/1e6+dpsi,360);
+}
+// 算命学の蔵干（二十八元）[節入りからの日数の上限, 干の番号]
+const NIJU8=[[[99,9]],[[9,9],[12,7],[99,5]],[[7,4],[14,2],[99,0]],[[99,1]],[[9,1],[12,9],[99,4]],[[5,4],[14,6],[99,2]],[[19,5],[99,3]],[[9,3],[12,1],[99,5]],[[10,4],[13,8],[99,6]],[[99,7]],[[9,7],[12,3],[99,4]],[[12,0],[99,8]]];
+const zokan=(br,day)=>{for(const [lim,st] of NIJU8[br])if(day<=lim)return st;return NIJU8[br].slice(-1)[0][1]};
+const TEN=['貫索星','石門星','鳳閣星','調舒星','禄存星','司禄星','車騎星','牽牛星','龍高星','玉堂星'];
+function mainStar(day,o){const de=Math.floor(day/2),oe=Math.floor(o/2),same=(day%2)===(o%2);const rel=mod(oe-de,5);return TEN[[0,2,4,6,8][rel]+(same?0:1)]}
+const TCS=['戌亥','申酉','午未','辰巳','寅卯','子丑'];
+const KYU=['','一白水星','二黒土星','三碧木星','四緑木星','五黄土星','六白金星','七赤金星','八白土星','九紫火星'];
+const SIGN=['牡羊座','牡牛座','双子座','蟹座','獅子座','乙女座','天秤座','蠍座','射手座','山羊座','水瓶座','魚座'];
+const kyuYear=Y=>{const s=mod(1-(Y-2026),9);return s===0?9:s};
+
+function meishiki(y,m,d){
+  const ms=Date.UTC(y,m-1,d,12)-9*3600000; // 日本時間の正午
+  const jd=jdFromUTC(ms);
+  const k=Math.floor(mod(sun(jd)-315,360)/30); // 0＝寅月
+  let Y=y; if(m<=2&&(k===10||k===11))Y--;
+  const yi=mod(Y-4,60);
+  const mStem=mod(mod(yi%10,5)*2+2+k,10), mBr=mod(2+k,12);
+  const prevMs=msFromJD(findTerm(jd,mod(315+30*k,360),-1));
+  const nextMs=msFromJD(findTerm(jd,mod(315+30*(k+1),360),+1));
+  const days=Math.floor((ms-prevMs)/86400000)+1;
+  const dateJ=t=>{const x=new Date(t+9*3600000);return x.getUTCFullYear()*10000+(x.getUTCMonth()+1)*100+x.getUTCDate()};
+  const today=y*10000+m*100+d, setsuToday=dateJ(prevMs)===today||dateJ(nextMs)===today;
+  const djd=Math.floor(jdFromUTC(Date.UTC(y,m-1,d))+0.5), di=mod(djd+49,60);
+  const day=di%10, ys=yi%10, yb=yi%12, db=di%12;
+  const stars={頭:mainStar(day,ys),胸:mainStar(day,zokan(mBr,days)),腹:mainStar(day,mStem),左手:mainStar(day,zokan(yb,days)),右手:mainStar(day,zokan(db,days))};
+  const s0=Math.floor(sun(jd-0.5)/30),s1=Math.floor(sun(jd+0.5)/30);
+  const m0=Math.floor(moon(jd-0.5)/30),m1=Math.floor(moon(jd+0.5)/30);
+  const v0=Math.floor(venus(jd-0.5)/30),v1=Math.floor(venus(jd+0.5)/30);
+  return {
+    pillars:{年:KAN[ys]+SHI[yb],月:KAN[mStem]+SHI[mBr],日:KAN[day]+SHI[db]},
+    setsuDay:days,setsuToday,dayKan:KAN[day],stars,
+    tenchusatsu:TCS[Math.floor(di/10)],honmei:KYU[kyuYear(Y)],
+    sun:SIGN[s0],sunAlt:s0!==s1?SIGN[s1]:null,moon:SIGN[m0],moonAlt:m0!==m1?SIGN[m1]:null,venus:SIGN[v0],venusAlt:v0!==v1?SIGN[v1]:null
+  };
+}
+
+// 金星の地心黄経（JPLの近似軌道要素・1800〜2050年、歳差を加えて日付の黄道へ）
+function helio(el,T){
+  const r=Math.PI/180;
+  const a=el[0]+el[1]*T,e=el[2]+el[3]*T,I=(el[4]+el[5]*T)*r,L=el[6]+el[7]*T,w=el[8]+el[9]*T,O=el[10]+el[11]*T;
+  const M=((L-w)%360+360)%360*r,om=(w-O)*r,On=O*r;
+  let E=M;for(let i=0;i<8;i++)E=E-(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));
+  const xp=a*(Math.cos(E)-e),yp=a*Math.sqrt(1-e*e)*Math.sin(E);
+  const co=Math.cos(om),so=Math.sin(om),cO=Math.cos(On),sO=Math.sin(On),cI=Math.cos(I);
+  return [(co*cO-so*sO*cI)*xp+(-so*cO-co*sO*cI)*yp,(co*sO+so*cO*cI)*xp+(-so*sO+co*cO*cI)*yp];
+}
+const VEN=[0.72333566,0.0000039,0.00677672,-0.00004107,3.39467605,-0.0007889,181.9790995,58517.81538729,131.60246718,0.00268329,76.67984255,-0.27769418];
+const EMB=[1.00000261,0.00000562,0.01671123,-0.00004392,-0.00001531,-0.01294668,100.46457166,35999.37244981,102.93768193,0.32327364,0,0];
+function venus(jdUT){
+  const y=2000+(jdUT-2451545)/365.25,T=(jdUT+deltaT(y)/86400-2451545)/36525;
+  const v=helio(VEN,T),e=helio(EMB,T);
+  return mod(Math.atan2(v[1]-e[1],v[0]-e[0])*180/Math.PI+1.396971*T,360);
+}
+
+const $ = id => document.getElementById(id);
+const DESC = {
+ 貫索星:'自分のペースを守る星。一度決めたことを貫く',
+ 石門星:'仲間とつながる星。輪の中で力を出す',
+ 鳳閣星:'楽しさと自然体の星。おおらかで飾らない',
+ 調舒星:'繊細な感性の星。言葉にならない気持ちに気づく',
+ 禄存星:'与える愛情の星。人を引き寄せる',
+ 司禄星:'堅実に積み重ねる星。暮らしと将来を大切にする',
+ 車騎星:'行動力の星。思ったらまっすぐ動く',
+ 牽牛星:'誇りと責任の星。きちんとした形を大切にする',
+ 龍高星:'自由と冒険の星。型にはまらない',
+ 玉堂星:'知性と安心の星。学び、人を育てる'
+};
+const POS = { 頭:'頭（北）・目上', 胸:'胸（中心星）・本質', 腹:'腹（南）・目下', 左手:'左手（東）・友人', 右手:'右手（西）・家庭' };
+const NATURE = { 甲:'大樹', 乙:'草花', 丙:'太陽', 丁:'灯火', 戊:'山', 己:'畑の土', 庚:'鋼', 辛:'宝石', 壬:'大海', 癸:'雨露' };
+const TCSY = { 戌亥:'2030〜2031年', 申酉:'2028〜2029年', 午未:'2026〜2027年（いま天中殺）', 辰巳:'2036〜2037年', 寅卯:'2034〜2035年', 子丑:'2032〜2033年' };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const ys = $('y'), ms = $('m'), ds = $('d');
+for (let i = 2026; i >= 1930; i--) ys.add(new Option(i + '年', i));
+for (let i = 1; i <= 12; i++) ms.add(new Option(i + '月', i));
+function fillDays() {
+ const keep = +ds.value || 1, n = new Date(+ys.value, +ms.value, 0).getDate();
+ ds.innerHTML = '';
+ for (let i = 1; i <= n; i++) ds.add(new Option(i + '日', i));
+ ds.value = Math.min(keep, n);
+}
+ys.value = 1990; ms.value = 5; fillDays(); ds.value = 15;
+ys.addEventListener('change', fillDays); ms.addEventListener('change', fillDays);
+
+let last = '';
+function render(first) {
+ const y = +ys.value, m = +ms.value, d = +ds.value;
+ const r = meishiki(y, m, d);
+ for (const k of Object.keys(POS)) {
+  const s = r.stars[k];
+  $('c-' + k).innerHTML = `<small>${esc(POS[k])}</small><b>${esc(s)}</b><span>${esc(DESC[s].split('。')[0])}</span>`;
+ }
+ $('pil').innerHTML = ['年', '月', '日'].map(k => `<span>${k}柱<b>${esc(r.pillars[k])}</b></span>`).join('');
+ const cards = [
+  ['中心星（算命学）', r.stars.胸, DESC[r.stars.胸] + '。'],
+  ['日干（四柱推命）', r.dayKan + '（' + NATURE[r.dayKan] + '）', '生まれた日の干。四柱推命の早見表はこの字で読みます。'],
+  ['天中殺（算命学）', r.tenchusatsu + '天中殺', '次の年の天中殺は ' + TCSY[r.tenchusatsu] + '。'],
+  ['本命星（九星気学）', r.honmei, '立春（2月4日ごろ）より前に生まれた人は、前の年の星で出しています。'],
+  ['太陽星座', r.sunAlt ? r.sun + ' または ' + r.sunAlt : r.sun, r.sunAlt ? 'この日は星座の切り替わりの日です。生まれた時刻で決まります。' : 'いわゆる「星座占い」の星座です。'],
+  ['月星座', r.moonAlt ? r.moon + ' または ' + r.moonAlt : r.moon, r.moonAlt ? 'この日は月が星座を移る日です。生まれた時刻で決まります。' : '素の気持ちや心の安らぎ方を表します。'],
+  ['金星星座', r.venusAlt ? r.venus + ' または ' + r.venusAlt : r.venus, r.venusAlt ? 'この日は金星が星座を移る日です。生まれた時刻で決まります。' : '愛し方や、何に惹かれるかを表します。']
+ ];
+ $('cards').innerHTML = cards.map(([h, v, p]) => `<div class="card"><h2>${esc(h)}</h2><p class="v">${esc(v)}</p><p>${esc(p)}</p></div>`).join('');
+ $('msg').textContent = first ? '最初は例として1990年5月15日の命式を表示しています。'
+  : (r.setsuToday ? `${y}年${m}月${d}日は節入り（月の切り替わり）の日です。正午生まれとして計算しています。生まれた時刻によっては、前後の月の星になることがあります。` : `${y}年${m}月${d}日生まれの命式です（節入りから${r.setsuDay}日目）。`);
+ last = `【命式チェッカー】${y}年${m}月${d}日生まれ\n命式：${r.pillars.年}年 ${r.pillars.月}月 ${r.pillars.日}日\n人体星図：頭 ${r.stars.頭}／胸 ${r.stars.胸}／腹 ${r.stars.腹}／左手 ${r.stars.左手}／右手 ${r.stars.右手}\n日干：${r.dayKan}（${NATURE[r.dayKan]}）　天中殺：${r.tenchusatsu}\n本命星：${r.honmei}　太陽星座：${cards[4][1]}　月星座：${cards[5][1]}　金星星座：${cards[6][1]}`;
+}
+$('f').addEventListener('submit', e => { e.preventDefault(); render(false); });
+$('copy').addEventListener('click', async () => {
+ try { await navigator.clipboard.writeText(last); $('msg').textContent = '結果をコピーしました。'; }
+ catch { $('msg').textContent = 'コピーできませんでした。画面の星を書き写してください。'; }
+});
+render(true);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
