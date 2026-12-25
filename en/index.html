@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Japanese Birth Chart &amp; Love Match | Kosi, Osaka</title>
+<meta name="description" content="Enter a birthday to see your Venus sign, Nine Star Ki star and Japanese birth chart. Add a second birthday to read the two of you together. Free, from a fortune-teller in Osaka.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#151a38;--bg2:#1f2550;--ink:#f4eedd;--sub:#c8c2b0;--gold:#c9a54c;--line:rgba(201,165,76,.45);--dim:rgba(200,194,176,.3)}
+@media (prefers-color-scheme:light){:root{color-scheme:light;--bg:#f6f1e3;--bg2:#ece3cc;--ink:#1d2242;--sub:#4a4e6a;--gold:#80601a;--line:rgba(128,96,26,.5);--dim:rgba(74,78,106,.3)}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Zen Kaku Gothic New","Hiragino Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.v{font-family:"Shippori Mincho","Hiragino Mincho ProN",Georgia,serif;font-weight:700;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px);margin:0 0 12px}
+h2{font-size:clamp(24px,3vw,32px);margin:0 0 18px}
+h3{font-size:15px;color:var(--sub);margin:0 0 6px}
+p{margin:0}
+a{color:var(--gold)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.top{background:radial-gradient(120% 90% at 80% 10%,var(--bg2),var(--bg) 70%)}
+.lead{color:var(--sub);max-width:38em;margin-bottom:22px}
+.modes{display:inline-flex;border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:18px}
+button{font:inherit;font-weight:700;min-height:48px;padding:0 20px;border-radius:10px;border:1px solid transparent;background:var(--gold);color:#151a38;cursor:pointer}
+.modes button,.ghost{background:transparent;color:var(--gold)}
+.modes button{min-height:44px;border-radius:8px}
+.modes button[aria-pressed=true]{background:var(--gold);color:#151a38}
+.ghost{border-color:var(--line)}
+@media (prefers-color-scheme:light){button,.modes button[aria-pressed=true]{color:#fff}.modes button,.ghost{color:var(--gold)}}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+fieldset{border:1px solid var(--line);border-radius:14px;padding:12px 16px 18px;margin:0}
+legend{padding:0 8px;font-weight:700;color:var(--gold)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+label{display:grid;gap:4px;font-size:14px;color:var(--sub);flex:1 1 84px}
+label.mo{flex:1.6 1 112px}label.tz{flex:3 1 190px}label.ti{flex:1 1 120px}
+select,input{font:inherit;font-size:16px;height:48px;width:100%;padding:0 6px 0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+:is(select,input,button,a,summary):focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.note{font-size:15px;color:var(--sub);margin-top:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:26px 28px}
+.card{border-top:2px solid var(--gold);padding-top:14px}
+.v{font-size:27px;margin-bottom:8px}
+.card p:not(.v){color:var(--sub);font-size:16px}
+.card p+p{margin-top:6px}
+#pair .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,64px);align-items:center;margin-bottom:44px}
+@media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}}
+.duo .v{font-size:clamp(26px,3.6vw,38px)}
+.duo p+p{margin-top:12px}
+svg{display:block;width:100%;max-width:420px;margin:auto}
+.week{border:2px solid var(--gold);border-radius:14px;padding:clamp(18px,3vw,30px);margin-top:40px;background:color-mix(in srgb,var(--gold) 12%,var(--bg))}
+.week p+p{margin-top:10px}
+.alt{background:var(--bg2)}
+.cross{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:680px;margin:0 auto}
+.cell{border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center}
+.cell small,.cell span{display:block;font-size:14px;line-height:1.35;color:var(--sub)}
+.cell b{display:block;font-family:"Shippori Mincho",serif;font-size:clamp(17px,3vw,26px);margin:4px 0}
+.cell.c{border:2px solid var(--gold)}.cell.c b{color:var(--gold)}
+.pil{text-align:center;color:var(--sub);margin-top:18px}
+.pil b{font-family:"Shippori Mincho",serif;font-size:20px;color:var(--ink);margin:0 14px 0 5px}
+details{border-top:1px solid var(--line);padding:14px 0}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;min-height:28px}
+details p{color:var(--sub);max-width:44em;margin-top:8px}
+.foot{color:var(--sub);margin-top:24px;font-size:15px}
+</style>
+</head>
+<body>
+<main>
+<section class="band top"><div class="wrap">
+ <h1>Your chart, the way Japan reads it</h1>
+ <p class="lead">Start with the Venus sign you may already know. Then see your Nine Star Ki star and Japanese birth chart, or add a second birthday to read the two of you together.</p>
+ <div class="modes" role="group" aria-label="Choose a reading"><button type="button" id="bOne">Just me</button><button type="button" id="bTwo">The two of us</button></div>
+ <form id="f">
+  <div class="people">
+   <fieldset><legend>You</legend><div data-p="a"></div></fieldset>
+   <fieldset id="fb"><legend>Them</legend><div data-p="b"></div></fieldset>
+  </div>
+  <div class="act"><button type="submit">Show the reading</button><button type="button" class="ghost" id="copy">Copy result</button></div>
+  <p class="note" id="msg" role="status"></p>
+ </form>
+</div></section>
+<section class="band" id="pair"><div class="wrap" id="pairBody"></div></section>
+<section class="band" id="solo"><div class="wrap"><h2>Your stars</h2><div class="cards" id="cards"></div></div></section>
+<section class="band alt" id="map"><div class="wrap">
+ <h2>Your Sanmeigaku star map</h2>
+ <p class="lead">Sanmeigaku is a Japanese system of birth-chart reading. It places five stars on the body. The one on the chest is your center: how you are when nobody needs anything from you.</p>
+ <div class="cross" id="cross"></div><p class="pil" id="pil"></p>
+</div></section>
+<section class="band"><div class="wrap">
+ <h2>How this works</h2>
+ <details><summary>Do I need a birth time?</summary><p>No. Without one, the chart uses midday. If a star or sign changes on that birthday, you'll see both possibilities. Add the time if you know it.</p></details>
+ <details><summary>Why do you ask where?</summary><p>The day belongs to the place you were born, and the Moon can change signs within hours. The place sets the right time zone, including daylight saving time.</p></details>
+ <details><summary>Why is my Nine Star Ki year different from my birth year?</summary><p>The Nine Star Ki year begins at the start of spring, around February 4. Anyone born before that belongs to the previous year.</p></details>
+ <details><summary>Is my birthday saved?</summary><p>No. The calculation happens in your browser, and the dates you enter aren't sent or stored.</p></details>
+ <p class="foot" id="cta" hidden></p>
+ <p class="foot">Made by Kosi, a fortune-teller in Osaka. For reflection and enjoyment; a chart can't tell you what another person is thinking. <a href="../" lang="ja" hreflang="ja">日本語版</a></p>
+</div></section>
+</main>
+<script>
+{
+// Set this to the Substack address when it exists; the link appears by itself.
+const SUBSTACK_URL='';
+const KAN='甲乙丙丁戊己庚辛壬癸'.split('');
+const SHI='子丑寅卯辰巳午未申酉戌亥'.split('');
+const mod=(a,n)=>((a%n)+n)%n;
+const rad=d=>d*Math.PI/180;
+function jdFromUTC(ms){return ms/86400000+2440587.5}
+function msFromJD(jd){return (jd-2440587.5)*86400000}
+const DT=[[1900,-2.8],[1910,10.4],[1920,21.2],[1930,24.0],[1940,24.3],[1950,29.1],[1960,33.2],[1970,40.2],[1980,50.5],[1990,56.9],[2000,63.8],[2010,66.1],[2020,69.4],[2030,71],[2050,75]];
+function deltaT(y){
+  if(y<DT[0][0]||y>DT[DT.length-1][0]){const u=(y-1820)/100;return 32.2*u*u-20}
+  for(let i=1;i<DT.length;i++)if(y<=DT[i][0]){const [a,b]=DT[i-1],[c,d]=DT[i];return b+(d-b)*(y-a)/(c-a)}
+}
+const VL=[
+[[175347046,0,0],[3341656,4.6692568,6283.07585],[34894,4.6261,12566.1517],[3497,2.7441,5753.3849],[3418,2.8289,3.5231],[3136,3.6277,77713.7715],[2676,4.4181,7860.4194],[2343,6.1352,3930.2097],[1324,0.7425,11506.7698],[1273,2.0371,529.691],[1199,1.1096,1577.3435],[990,5.233,5884.927],[902,2.045,26.298],[857,3.508,398.149],[780,1.179,5223.694],[753,2.533,5507.553],[505,4.583,18849.228],[492,4.205,775.523],[357,2.92,0.067],[317,5.849,11790.629],[284,1.899,796.298],[271,0.315,10977.079],[243,0.345,5486.778],[206,4.806,2544.314],[205,1.869,5573.143],[202,2.458,6069.777],[156,0.833,213.299],[132,3.411,2942.463],[126,1.083,20.775],[115,0.645,0.98],[103,0.636,4694.003],[102,0.976,15720.839],[102,4.267,7.114],[99,6.21,2146.17],[98,0.68,155.42],[86,5.98,161000.69],[85,1.3,6275.96],[85,3.67,71430.7],[80,1.81,17260.15],[79,3.04,12036.46],[75,1.76,5088.63],[74,3.5,3154.69],[74,4.68,801.82],[70,0.83,9437.76],[62,3.98,8827.39],[61,1.82,7084.9],[57,2.78,6286.6],[56,4.39,14143.5],[56,3.47,6279.55],[52,0.19,12139.55],[52,1.33,1748.02],[51,0.28,5856.48],[49,0.49,1194.45],[41,5.37,8429.24],[41,2.4,19651.05],[39,6.17,10447.39],[37,6.04,10213.29],[37,2.57,1059.38],[36,1.71,2352.87],[36,1.78,6812.77],[33,0.59,17789.85],[30,0.44,83996.85],[30,2.74,1349.87],[25,3.16,4690.48]],
+[[628331966747,0,0],[206059,2.678235,6283.07585],[4303,2.6351,12566.1517],[425,1.59,3.523],[119,5.796,26.298],[109,2.966,1577.344],[93,2.59,18849.23],[72,1.14,529.69],[68,1.87,398.15],[67,4.41,5507.55],[59,2.89,5223.69],[56,2.17,155.42],[45,0.4,796.3],[36,0.47,775.52],[29,2.65,7.11],[21,5.34,0.98],[19,1.85,5486.78],[19,4.97,213.3],[17,2.99,6275.96],[16,0.03,2544.31],[16,1.43,2146.17],[15,1.21,10977.08],[12,2.83,1748.02],[12,3.26,5088.63],[12,5.27,1194.45],[12,2.08,4694],[11,0.77,553.57],[10,1.3,6286.6],[10,4.24,1349.87],[9,2.7,242.73],[9,5.64,951.72],[8,5.3,2352.87],[6,2.65,9437.76],[6,4.67,4690.48]],
+[[52919,0,0],[8720,1.0721,6283.0758],[309,0.867,12566.152],[27,0.05,3.52],[16,5.19,26.3],[16,3.68,155.42],[10,0.76,18849.23],[9,2.06,77713.77],[7,0.83,775.52],[5,4.66,1577.34],[4,1.03,7.11],[4,3.44,5573.14],[3,5.14,796.3],[3,6.05,5507.55],[3,1.19,242.73],[3,6.12,529.69],[3,0.31,398.15],[3,2.28,553.57],[2,4.38,5223.69],[2,3.75,0.98]],
+[[289,5.844,6283.076],[35,0,0],[17,5.49,12566.15],[3,5.2,155.42],[1,4.72,3.52],[1,5.3,18849.23],[1,5.97,242.73]],
+[[114,3.142,0],[8,4.13,6283.08],[1,3.84,12566.15]],
+[[1,3.14,0]]];
+function sun(jdUT){
+  const y=2000+(jdUT-2451545)/365.25;
+  const jde=jdUT+deltaT(y)/86400;
+  const T=(jde-2451545)/36525, tau=T/10;
+  let L=0;VL.forEach((ser,n)=>{let s=0;for(const [A,B,C] of ser)s+=A*Math.cos(B+C*tau);L+=s*tau**n});
+  L=L/1e8*180/Math.PI;
+  const M=357.52911+35999.05029*T;
+  const R=1.000140-0.016708*Math.cos(rad(M))-0.000139*Math.cos(rad(2*M));
+  const om=125.04452-1934.136261*T, Ls=280.4665+36000.7698*T, Lm=218.3165+481267.8813*T;
+  const dpsi=(-17.2*Math.sin(rad(om))-1.32*Math.sin(rad(2*Ls))-0.23*Math.sin(rad(2*Lm))+0.21*Math.sin(rad(2*om)))/3600;
+  return mod(L+180-0.09033/3600+dpsi-20.4898/3600/R,360);
+}
+function findTerm(jd0,target,dir){
+  let d=mod(target-sun(jd0),360);
+  let jd=dir>0?jd0+d/360*365.2422:jd0-(360-d)/360*365.2422;
+  if(dir<0&&d===0)jd=jd0;
+  for(let i=0;i<8;i++){const diff=mod(target-sun(jd)+180,360)-180;jd+=diff/360*365.2422;}
+  return jd;
+}
+const MOON_T=[[0,0,1,0,6288774],[2,0,-1,0,1274027],[2,0,0,0,658314],[0,0,2,0,213618],[0,1,0,0,-185116],[0,0,0,2,-114332],[2,0,-2,0,58793],[2,-1,-1,0,57066],[2,0,1,0,53322],[2,-1,0,0,45758],[0,1,-1,0,-40923],[1,0,0,0,-34720],[0,1,1,0,-30383],[2,0,0,-2,15327],[0,0,1,2,-12528],[0,0,1,-2,10980],[4,0,-1,0,10675],[0,0,3,0,10034],[4,0,-2,0,8548],[2,1,-1,0,-7888],[2,1,0,0,-6766],[1,0,-1,0,-5163],[1,1,0,0,4987],[2,-1,1,0,4036],[2,0,2,0,3994],[4,0,0,0,3861],[2,0,-3,0,3665],[0,1,-2,0,-2689],[2,0,-1,2,-2602],[2,-1,-2,0,2390],[1,0,1,0,-2348],[2,-2,0,0,2236],[0,1,2,0,-2120],[0,2,0,0,-2069],[2,-2,-1,0,2048],[2,0,1,-2,-1773],[2,0,0,2,-1595],[4,-1,-1,0,1215],[0,0,2,2,-1110],[3,0,-1,0,-892],[2,1,1,0,-810],[4,-1,-2,0,759],[0,2,-1,0,-713],[2,2,-1,0,-700],[2,1,-2,0,691],[2,-1,0,-2,596],[4,0,1,0,549],[0,0,4,0,537],[4,-1,0,0,520],[1,0,-2,0,-487]];
+function moon(jdUT){
+  const y=2000+(jdUT-2451545)/365.25,jde=jdUT+deltaT(y)/86400,T=(jde-2451545)/36525;
+  const Lp=218.3164477+481267.88123421*T-0.0015786*T*T,D=297.8501921+445267.1114034*T-0.0018819*T*T,M=357.5291092+35999.0502909*T-0.0001536*T*T,Mp=134.9633964+477198.8675055*T+0.0087414*T*T,F=93.2720950+483202.0175233*T-0.0036539*T*T,E=1-0.002516*T-0.0000074*T*T;
+  let l=0;for(const [d,m,mp,f,c] of MOON_T){const e=Math.abs(m)===1?E:Math.abs(m)===2?E*E:1;l+=c*e*Math.sin(rad(d*D+m*M+mp*Mp+f*F))}
+  const A1=119.75+131.849*T,A2=53.09+479264.290*T;l+=3958*Math.sin(rad(A1))+1962*Math.sin(rad(Lp-F))+318*Math.sin(rad(A2));
+  const om=125.04452-1934.136261*T,Ls=280.4665+36000.7698*T,Lm=218.3165+481267.8813*T;
+  const dpsi=(-17.2*Math.sin(rad(om))-1.32*Math.sin(rad(2*Ls))-0.23*Math.sin(rad(2*Lm))+0.21*Math.sin(rad(2*om)))/3600;
+  return mod(Lp+l/1e6+dpsi,360);
+}
+// 算命学の蔵干（二十八元）[節入りからの日数の上限, 干の番号]
+const NIJU8=[[[99,9]],[[9,9],[12,7],[99,5]],[[7,4],[14,2],[99,0]],[[99,1]],[[9,1],[12,9],[99,4]],[[5,4],[14,6],[99,2]],[[19,5],[99,3]],[[9,3],[12,1],[99,5]],[[10,4],[13,8],[99,6]],[[99,7]],[[9,7],[12,3],[99,4]],[[12,0],[99,8]]];
+const zokan=(br,day)=>{for(const [lim,st] of NIJU8[br])if(day<=lim)return st;return NIJU8[br].slice(-1)[0][1]};
+const TEN=['貫索星','石門星','鳳閣星','調舒星','禄存星','司禄星','車騎星','牽牛星','龍高星','玉堂星'];
+function mainStar(day,o){const de=Math.floor(day/2),oe=Math.floor(o/2),same=(day%2)===(o%2);const rel=mod(oe-de,5);return TEN[[0,2,4,6,8][rel]+(same?0:1)]}
+const TCS=['戌亥','申酉','午未','辰巳','寅卯','子丑'];
+const kyuYear=Y=>{const s=mod(1-(Y-2026),9);return s===0?9:s};
+
+function helio(el,T){
+  const r=Math.PI/180;
+  const a=el[0]+el[1]*T,e=el[2]+el[3]*T,I=(el[4]+el[5]*T)*r,L=el[6]+el[7]*T,w=el[8]+el[9]*T,O=el[10]+el[11]*T;
+  const M=((L-w)%360+360)%360*r,om=(w-O)*r,On=O*r;
+  let E=M;for(let i=0;i<8;i++)E=E-(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));
+  const xp=a*(Math.cos(E)-e),yp=a*Math.sqrt(1-e*e)*Math.sin(E);
+  const co=Math.cos(om),so=Math.sin(om),cO=Math.cos(On),sO=Math.sin(On),cI=Math.cos(I);
+  return [(co*cO-so*sO*cI)*xp+(-so*cO-co*sO*cI)*yp,(co*sO+so*cO*cI)*xp+(-so*sO+co*cO*cI)*yp];
+}
+const VEN=[0.72333566,0.0000039,0.00677672,-0.00004107,3.39467605,-0.0007889,181.9790995,58517.81538729,131.60246718,0.00268329,76.67984255,-0.27769418];
+const EMB=[1.00000261,0.00000562,0.01671123,-0.00004392,-0.00001531,-0.01294668,100.46457166,35999.37244981,102.93768193,0.32327364,0,0];
+function venus(jdUT){
+  const y=2000+(jdUT-2451545)/365.25,T=(jdUT+deltaT(y)/86400-2451545)/36525;
+  const v=helio(VEN,T),e=helio(EMB,T);
+  return mod(Math.atan2(v[1]-e[1],v[0]-e[0])*180/Math.PI+1.396971*T,360);
+}
+
+
+// ---- Birth moment: local clock time in the birthplace's zone -> UTC ----
+function offset(ms,tz){
+  const p={};for(const x of new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'}).formatToParts(ms))p[x.type]=+x.value;
+  return Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second)-ms;
+}
+function toUTC(y,m,d,h,mi,tz){const w=Date.UTC(y,m-1,d,h,mi);let t=w-offset(w,tz);return w-offset(t,tz)}
+
+function chartAt(ms,noon,y,m,d){
+  const jd=jdFromUTC(ms),k=Math.floor(mod(sun(jd)-315,360)/30);
+  let Y=y;if(m<=2&&k>=10)Y--;
+  const yi=mod(Y-4,60),mStem=mod(mod(yi%10,5)*2+2+k,10),mBr=mod(2+k,12);
+  const prev=msFromJD(findTerm(jd,mod(315+30*k,360),-1));
+  const days=Math.max(1,Math.floor((noon-prev)/86400000)+1);
+  const di=mod(Math.floor(jdFromUTC(Date.UTC(y,m-1,d))+0.5)+49,60),day=di%10,db=di%12;
+  const st=o=>TEN.indexOf(mainStar(day,o));
+  return {pillars:[[yi%10,yi%12],[mStem,mBr],[day,db]],
+    head:st(yi%10),center:st(zokan(mBr,days)),belly:st(mStem),left:st(zokan(yi%12,days)),right:st(zokan(db,days)),
+    day,db,voidPair:Math.floor(di/10),kyu:kyuYear(Y),
+    sun:Math.floor(sun(jd)/30),moon:Math.floor(moon(jd)/30),venus:Math.floor(venus(jd)/30)};
+}
+function chart({y,m,d,time,tz}){
+  const noon=toUTC(y,m,d,12,0,tz);
+  let ts=[toUTC(y,m,d,0,0,tz),noon,toUTC(y,m,d,23,59,tz)],main=1;
+  if(time){const [h,mi]=time.split(':').map(Number);ts=[toUTC(y,m,d,h,mi,tz)];main=0}
+  const all=ts.map(t=>chartAt(t,noon,y,m,d)),r=all[main];
+  r.alt={};for(const k of ['sun','moon','venus','kyu','center'])r.alt[k]=[...new Set(all.map(c=>c[k]))];
+  return r;
+}
+
+// ---- Words ----
+const SIGNS=['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
+const EL4=['Fire','Earth','Air','Water'];
+const VENUS_ME={
+ Fire:'You show love with energy. When you care, you make plans, and you make them soon.',
+ Earth:'You show love by doing. You turn up, fix things and remember what they needed.',
+ Air:'You show love through conversation. You send odd little things and ask what they think.',
+ Water:'You show love by letting someone in. Sharing a worry means more to you than a compliment.'};
+const VENUS_THEM={
+ Fire:'Look at their energy. When they\'re keen, they make plans and make them soon.',
+ Earth:'Look at what they do. They turn up, fix things and remember what you needed.',
+ Air:'Look at the conversation. They send you odd little things and ask what you think.',
+ Water:'Look at what they let you see. Sharing a worry is a bigger step than a compliment.'};
+const WATCH={
+ Fire:'Do they suggest a plan, and is it soon?',
+ Earth:'Do they do the thing they said they would?',
+ Air:'Do they start a conversation they didn\'t need to have?',
+ Water:'Do they tell you something they\'d usually keep to themselves?'};
+const KYUEN=['','1 White Water','2 Black Earth','3 Jade Wood','4 Green Wood','5 Yellow Earth','6 White Metal','7 Red Metal','8 White Earth','9 Purple Fire'];
+const EL5=['Wood','Fire','Earth','Metal','Water'];
+const kyuEl=n=>[,4,2,0,0,2,3,3,2,1][n];
+const HABIT=['',
+ 'You keep the worry to yourself and say you\'re fine.',
+ 'You look after people patiently, and may give more while you wait.',
+ 'You need movement, and may ask before the moment is right.',
+ 'You read the room well, and may adapt more than you meant to.',
+ 'You hold on. Once you\'ve chosen someone, you don\'t let go lightly.',
+ 'You have high standards. When you\'re hurt, you go quiet.',
+ 'You keep things light. When you\'re hurt, you make a joke.',
+ 'You take your time. When you\'re unsure, you stay where you are.',
+ 'You see things quickly, and may decide what a message means before it\'s finished.'];
+const REL={
+ same:['You\'re made of the same thing',e=>`Both stars are ${e[0]}. You understand each other quickly, but you may both wait for the other to move.`],
+ theyFeed:['They tend to give to you',e=>`${e[1]} feeds ${e[0]}. They lean toward supporting you, so look for small, steady help.`],
+ youFeed:['You tend to give more',e=>`${e[0]} feeds ${e[1]}. Giving comes easily to you here. Notice whether it comes back.`],
+ theyControl:['They set the pace',e=>`${e[1]} controls ${e[0]}. Their silence can hit you harder than they realize. Say what pace suits you.`],
+ youControl:['You set the pace',e=>`${e[0]} controls ${e[1]}. They may go quiet when they feel pushed. A little room helps.`]};
+const relOf=(a,b)=>['same','youFeed','youControl','theyControl','theyFeed'][mod(b-a,5)];
+const VV=(a,b)=>{const p=[a,b].sort().join();
+ if(a===b)return ['You speak the same language',`You both have Venus in ${a} signs, so you're likely to notice each other's way of showing love.`];
+ if(p==='Air,Fire'||p==='Earth,Water')return ['Different, but easy to read',`${a} and ${b} are traditionally friendly elements. Your styles differ, but each tends to encourage the other.`];
+ return ['Easy to misread',`${a} and ${b} show love in different ways. One of you may be giving something the other doesn't recognize as love yet.`]};
+const TENEN=[['Kansaku','Steadfast','You keep your own pace and stay with what you\'ve decided.'],['Sekimon','Connector','You\'re strongest among people you trust.'],['Hōkaku','Easygoing','You\'re relaxed and unpretentious, and you know how to enjoy things.'],['Chōjo','Sensitive','You notice the feelings nobody has put into words.'],['Rokuzon','Giver','You love by giving, and people are drawn to you.'],['Shiroku','Builder','You build slowly and care about home and the future.'],['Shaki','Mover','Once you feel it, you act on it.'],['Kengyū','Honorable','You value pride, duty and doing things properly.'],['Ryūkō','Explorer','You want freedom, and don\'t fit into set shapes.'],['Gyokudō','Scholar','You love to learn, and help others grow.']];
+const STEM=[['Yang Wood','a tall tree'],['Yin Wood','grass and flowers'],['Yang Fire','the sun'],['Yin Fire','lamplight'],['Yang Earth','a mountain'],['Yin Earth','garden soil'],['Yang Metal','forged steel'],['Yin Metal','a jewel'],['Yang Water','the ocean'],['Yin Water','rain and dew']];
+const ANIMAL=['Rat','Ox','Tiger','Rabbit','Dragon','Snake','Horse','Goat','Monkey','Rooster','Dog','Pig'];
+function dayLink(a,b){
+ const stem=mod(a.day-b.day,5)===0&&a.day!==b.day,s=mod(a.db+b.db,12)===1,clash=mod(a.db-b.db,12)===6;
+ const names=`Your day is ${STEM[a.day][0]} ${ANIMAL[a.db]}; theirs is ${STEM[b.day][0]} ${ANIMAL[b.db]}.`;
+ if(stem&&s)return ['A double bond',names+' Both halves of your day pillars pair up, which Four Pillars reads as a strong natural pull.'];
+ if(stem&&clash)return ['A pull with friction',names+' The upper halves pair up while the lower halves face each other. There\'s attraction, and different needs at home.'];
+ if(stem)return ['A natural pull',names+' The upper halves form one of the five classic pairs: two people who draw each other in.'];
+ if(s)return ['Comfortable together',names+' The lower halves form one of the six classic pairs, a sign of ease in daily life.'];
+ if(clash)return ['Opposite rhythms',names+' The lower halves sit opposite each other. Daily habits may differ, so talk about them early.'];
+ return ['No special pull or clash',names+' Four Pillars finds neither a classic pair nor a clash here. That\'s common, and leaves more to the two of you.'];
+}
+function voidYears(i,now=new Date()){
+ const s=[10,8,6,4,2,0][i];let Y=now.getFullYear();if(now.getMonth()===0||(now.getMonth()===1&&now.getDate()<4))Y--;
+ while(mod(Y-4,12)!==s&&mod(Y-4,12)!==s+1)Y++;
+ if(mod(Y-4,12)===s+1)Y--;return [Y,Y+1];
+}
+
+// ---- Page ----
+const $=id=>document.getElementById(id);
+const or=(a,f)=>a.map(f).join(' or ');
+const uniq=a=>[...new Set(a)];
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const PLACES=[['North America',[['New York, Toronto, Miami','America/New_York'],['Chicago, Dallas','America/Chicago'],['Denver','America/Denver'],['Phoenix','America/Phoenix'],['Los Angeles, Seattle','America/Los_Angeles'],['Vancouver','America/Vancouver'],['Anchorage','America/Anchorage'],['Honolulu','Pacific/Honolulu'],['Halifax','America/Halifax'],['Mexico City','America/Mexico_City']]],
+['South America',[['São Paulo','America/Sao_Paulo'],['Buenos Aires','America/Argentina/Buenos_Aires'],['Bogotá','America/Bogota']]],
+['Europe and Africa',[['London','Europe/London'],['Dublin','Europe/Dublin'],['Paris','Europe/Paris'],['Berlin','Europe/Berlin'],['Madrid','Europe/Madrid'],['Rome','Europe/Rome'],['Amsterdam','Europe/Amsterdam'],['Stockholm','Europe/Stockholm'],['Warsaw','Europe/Warsaw'],['Athens','Europe/Athens'],['Istanbul','Europe/Istanbul'],['Moscow','Europe/Moscow'],['Lagos','Africa/Lagos'],['Johannesburg','Africa/Johannesburg'],['Nairobi','Africa/Nairobi'],['Cairo','Africa/Cairo']]],
+['Asia and Oceania',[['Dubai','Asia/Dubai'],['India','Asia/Kolkata'],['Bangkok','Asia/Bangkok'],['Jakarta','Asia/Jakarta'],['Singapore','Asia/Singapore'],['Hong Kong','Asia/Hong_Kong'],['Manila','Asia/Manila'],['Taipei','Asia/Taipei'],['Shanghai, Beijing','Asia/Shanghai'],['Seoul','Asia/Seoul'],['Japan','Asia/Tokyo'],['Perth','Australia/Perth'],['Brisbane','Australia/Brisbane'],['Sydney, Melbourne','Australia/Sydney'],['Auckland','Pacific/Auckland']]]];
+const home=Intl.DateTimeFormat().resolvedOptions().timeZone||'America/New_York';
+const known=new Set(PLACES.flatMap(g=>g[1].map(z=>z[1])));
+const zones=(Intl.supportedValuesOf?Intl.supportedValuesOf('timeZone'):[]).filter(z=>!known.has(z)&&z.includes('/'));
+if(!known.has(home)&&!zones.includes(home))zones.unshift(home);
+const tzHTML=PLACES.concat([['All other time zones',zones.map(z=>[z.replace(/_/g,' '),z])]]).map(([g,l])=>`<optgroup label="${g}">${l.map(([n,z])=>`<option value="${z}">${n}</option>`).join('')}</optgroup>`).join('');
+const F={};
+function build(p,[y,m,d]){
+ const el=document.querySelector(`[data-p=${p}]`),now=new Date().getFullYear();
+ el.innerHTML=`<div class="row"><label class="mo">Month<select data-k="m">${MONTHS.map((n,i)=>`<option value="${i+1}">${n}</option>`).join('')}</select></label><label>Day<select data-k="d"></select></label><label>Year<select data-k="y">${Array.from({length:now-1929},(_,i)=>`<option>${now-i}</option>`).join('')}</select></label></div>
+ <div class="row"><label class="tz">Born in or near<select data-k="tz">${tzHTML}</select></label><label class="ti">Time, if known<input type="time" data-k="time"></label></div>`;
+ const q=k=>el.querySelector(`[data-k=${k}]`),x=F[p]={m:q('m'),d:q('d'),y:q('y'),tz:q('tz'),time:q('time')};
+ const fill=()=>{const keep=+x.d.value||d,n=new Date(+x.y.value,+x.m.value,0).getDate();x.d.innerHTML=Array.from({length:n},(_,i)=>`<option>${i+1}</option>`).join('');x.d.value=Math.min(keep,n)};
+ x.y.value=y;x.m.value=m;fill();x.d.value=d;x.tz.value=home;x.y.onchange=x.m.onchange=fill;
+}
+const read=p=>{const x=F[p];return {y:+x.y.value,m:+x.m.value,d:+x.d.value,tz:x.tz.value,time:x.time.value}};
+const nice=b=>`${MONTHS[b.m-1]} ${b.d}, ${b.y}`;
+const age=b=>{const n=new Date();return n.getFullYear()-b.y-((n.getMonth()+1)*100+n.getDate()<b.m*100+b.d?1:0)};
+const signs=(r,k)=>or(r.alt[k],i=>SIGNS[i]);
+const els=r=>uniq(r.alt.venus.map(i=>EL4[i%4]));
+const either='This changes on that birthday, so the time of birth decides.';
+const card=(h,v,...ps)=>`<div class="card"><h3>${h}</h3><p class="v">${v}</p>${ps.filter(Boolean).map(p=>`<p>${p}</p>`).join('')}</div>`;
+
+function wheel(a,b,rel){
+ const P=EL5.map((_,i)=>{const t=(-90+72*i)*Math.PI/180;return [200+118*Math.cos(t),190+118*Math.sin(t)]});
+ const seg=(i,j,on)=>{const [x1,y1]=P[i],[x2,y2]=P[j],L=Math.hypot(x2-x1,y2-y1),u=(x2-x1)/L,v=(y2-y1)/L;
+  return `<line x1="${x1+u*37}" y1="${y1+v*37}" x2="${x2-u*(on?44:38)}" y2="${y2-v*(on?44:38)}" stroke="var(--${on?'gold':'dim'})" stroke-width="${on?4:1.5}" ${on?'marker-end="url(#ar)"':''}/>`};
+ let s='';for(let i=0;i<5;i++)s+=seg(i,(i+1)%5)+seg(i,(i+2)%5);
+ if(rel==='youFeed'||rel==='youControl')s+=seg(a,b,1);if(rel==='theyFeed'||rel==='theyControl')s+=seg(b,a,1);
+ P.forEach(([x,y],i)=>{const on=i===a||i===b,who=a===b&&on?'You both':i===a?'You':i===b?'Them':'',up=i===0||i===1||i===4;
+  s+=`<circle cx="${x}" cy="${y}" r="33" fill="${on?'var(--gold)':'var(--bg)'}" stroke="var(--line)" stroke-width="1.5"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="16" font-weight="700" fill="${on?'var(--bg)':'var(--sub)'}">${EL5[i]}</text>`;
+  if(who)s+=`<text x="${x}" y="${up?y-43:y+54}" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">${who}</text>`});
+ return `<svg viewBox="0 0 400 375" role="img" aria-label="The five elements in a circle. You are ${EL5[a]}, they are ${EL5[b]}."><defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--gold)"/></marker></defs>${s}</svg>`;
+}
+
+let last='',mode='one';
+function renderPair(ba,bb,a,b){
+ const ea=kyuEl(a.kyu),eb=kyuEl(b.kyu),rel=relOf(ea,eb),R=REL[rel],rt=R[1]([EL5[ea],EL5[eb]]);
+ const vb=els(b),va=els(a),V=VV(EL4[a.venus%4],EL4[b.venus%4]),D=dayLink(a,b);
+ const shaky=a.alt.kyu.length>1||b.alt.kyu.length>1,vs=va.length>1||vb.length>1;
+ $('pairBody').innerHTML=`<div class="duo"><div><h3>Nine Star Ki: who moves first</h3><p class="v">${R[0]}</p><p>${rt}</p><p>You're Star ${KYUEN[a.kyu]}. They're Star ${KYUEN[b.kyu]}.</p>${shaky?'<p class="note">One of you was born on the day the Nine Star Ki year changes. This uses midday; add the birth time to be sure.</p>':''}</div>${wheel(ea,eb,rel)}</div>
+ <div class="cards">${card('How they show love',`Venus in ${signs(b,'venus')}`,...vb.map(e=>VENUS_THEM[e]),b.alt.venus.length>1&&either)}${card('How you show love',`Venus in ${signs(a,'venus')}`,...va.map(e=>VENUS_ME[e]),a.alt.venus.length>1&&either)}${card('Venus to Venus',V[0],V[1],vs&&'This uses midday positions.')}${card('Four Pillars: your two birth days',D[0],D[1])}</div>
+ <div class="week"><h2>One thing to watch this week</h2>${vb.map(e=>`<p>${WATCH[e]}</p>`).join('')}<p><b>And you, as Star ${a.kyu}:</b> ${HABIT[a.kyu]}</p><p>The chart can tell you where to look. The answer still has to come from them.</p></div>`;
+ last=`The two of us, read from Osaka\nYou: Venus in ${signs(a,'venus')}, Star ${KYUEN[a.kyu]}\nThem: Venus in ${signs(b,'venus')}, Star ${KYUEN[b.kyu]}\n${R[0]}. ${rt}\nVenus to Venus: ${V[0]}\nThis week: ${vb.map(e=>WATCH[e]).join(' ')}`;
+}
+function renderSolo(r){
+ const vy=voidYears(r.voidPair),nowIn=vy[0]<=new Date().getFullYear(),c=r.alt.center;
+ $('cards').innerHTML=[
+  card('Venus sign: how you love',signs(r,'venus'),...els(r).map(e=>VENUS_ME[e]),r.alt.venus.length>1&&either),
+  card('Nine Star Ki: your birth-year star',or(r.alt.kyu,k=>'Star '+KYUEN[k]),...r.alt.kyu.map(k=>HABIT[k]),r.alt.kyu.length>1&&either),
+  card('Sanmeigaku: your center star',or(c,i=>`${TENEN[i][0]}, the ${TENEN[i][1]}`),...c.map(i=>TENEN[i][2]),c.length>1&&either),
+  card('Four Pillars: your day master',`${STEM[r.day][0]} (${KAN[r.day]})`,`In Japan this is pictured as ${STEM[r.day][1]}. It stands for you at the center of the chart.`),
+  card('Sun sign',signs(r,'sun'),r.alt.sun.length>1?either:'The sign you read in horoscopes.'),
+  card('Moon sign',signs(r,'moon'),r.alt.moon.length>1?either:'How you feel in private, and what settles you.'),
+  card('Tenchūsatsu: your quiet years',`${vy[0]} and ${vy[1]}`,`${nowIn?'You\'re in':'Next are'} the two years in every twelve when Sanmeigaku suggests traveling light: finish and tidy rather than start big things for yourself. The years turn around February 4.`)].join('');
+ const cell=(k,n,c)=>`<div class="cell ${c||''}"><small>${n}</small><b>${TENEN[r[k]][0]}</b><span>${TENEN[r[k]][1]}</span></div>`,e='<div></div>';
+ $('cross').innerHTML=e+cell('head','Head: elders')+e+cell('right','Right hand: home')+cell('center','Chest: you','c')+cell('left','Left hand: friends')+e+cell('belly','Belly: those you guide')+e;
+ $('pil').innerHTML=['Year','Month','Day'].map((n,i)=>`${n}<b>${KAN[r.pillars[i][0]]+SHI[r.pillars[i][1]]}</b>`).join(' ');
+ last=`My chart, read from Osaka\nVenus: ${signs(r,'venus')}\nNine Star Ki: ${or(r.alt.kyu,k=>'Star '+KYUEN[k])}\nSanmeigaku center star: ${or(c,i=>TENEN[i][0]+', the '+TENEN[i][1])}\nDay master: ${STEM[r.day][0]}\nSun: ${signs(r,'sun')}, Moon: ${signs(r,'moon')}`;
+}
+function render(first){
+ const two=mode==='two',ba=read('a'),bb=read('b');
+ $('bOne').setAttribute('aria-pressed',!two);$('bTwo').setAttribute('aria-pressed',two);
+ $('fb').hidden=!two;$('solo').hidden=$('map').hidden=two;$('pair').hidden=!two;
+ if(two&&(age(ba)<18||age(bb)<18)){$('pair').hidden=true;last='';$('msg').textContent='The reading for two is about love, so it\'s only for people who are both 18 or older.';return}
+ const a=chart(ba);two?renderPair(ba,bb,a,chart(bb)):renderSolo(a);
+ $('msg').textContent=(first?'This is an example. Enter your own dates to change it. ':'')+(two?`Showing ${nice(ba)} and ${nice(bb)}.`:`Showing ${nice(ba)}.`);
+}
+let touched=false;
+build('a',[1988,8,20]);build('b',[1990,2,15]);
+const setMode=m=>{mode=m;history.replaceState(null,'',m==='two'?'#two':location.pathname+location.search);render(!touched)};
+$('bOne').onclick=()=>setMode('one');$('bTwo').onclick=()=>setMode('two');
+$('f').onsubmit=e=>{e.preventDefault();touched=true;render(false);const t=$(mode==='two'?'pair':'solo');if(!t.hidden)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+$('copy').onclick=async()=>{if(!last)return;try{await navigator.clipboard.writeText(last);$('msg').textContent='Copied.'}catch{$('msg').textContent='Copying didn\'t work here. You can select the text on the page instead.'}};
+if(SUBSTACK_URL){$('cta').hidden=false;$('cta').innerHTML=`<a href="${SUBSTACK_URL}">Read my letters from Osaka on Substack</a>`}
+if(location.hash==='#two')mode='two';
+render(true);
+}
+</script>
+</body>
+</html>
